@@ -60,6 +60,12 @@ when omitted:
 }
 ```
 
+`host` is the address the **GUI listens on**, not the ComfyUI server address.
+Use `0.0.0.0` inside a Docker bridge container so its reverse proxy can reach
+it. Set the ComfyUI address in the Create form's server field, or configure
+the deployment's local relay. See [Docker and ComfyUI troubleshooting](docs/comfyui-deployment.md)
+for the sfdockerhost1 setup and verification commands.
+
 Once the server is running, every key below can also be changed from
 **⚙ Settings** in the GUI's top bar. The dialog groups the keys by area and
 shows each blank field's default or derived path in grey. It warns about set

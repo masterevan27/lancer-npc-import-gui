@@ -7,6 +7,7 @@ okf_version: "0.2"
 
 - [Maintain the documentation bundle](OKF.md) - Install the pinned OKF tools, validate the bundle and understand documentation coverage.
 - [Versioning](VERSIONING.md) - Release version source, increment rules and automation for this repository.
+- [Docker and ComfyUI troubleshooting](comfyui-deployment.md) - Distinguish the GUI bind address from its ComfyUI backend and verify the sfdockerhost1 deployment.
 - [Dynamic backgrounds and battlemaps](dynamic-backgrounds.md) - Preview, edit and render dynamic scenes and reference-based battlemaps.
 - [The Foundry importer contract](foundry-importer-contract.md) - Request, asset and actor contracts shared by the GUI and Foundry importer.
 - [Known Issues](known-issues.md) - Recorded limitations and unresolved behavior in the Import GUI.
