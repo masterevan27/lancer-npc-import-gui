@@ -1,6 +1,6 @@
 # Screenshots
 
-Every image here is captured from a real library by
+Library images here are captured from a real library by
 [`scripts/capture-screenshots.js`](../scripts/capture-screenshots.js). To refresh
 them after a UI change, run:
 
@@ -89,7 +89,11 @@ Every bullet in every roll table, with its weight, its `||` flags, whether it is
 
 ## Settings
 
-Every config key, grouped by area, with each blank field's default or derived path in grey and a warning on any set path that does not exist.
+Separate GUI listener settings and ComfyUI host/FQDN and port defaults.
+Captured on 2026-11-24 from the 1.3.7 working tree with hidden headless Chrome
+and `scripts/capture-screenshots.js 13`. This Settings capture uses synthetic
+paths and the example VM address; it demonstrates the controls, not a live
+connection or completed deployment. Saving requires a server restart.
 
 ![Settings](13-settings.png)
 

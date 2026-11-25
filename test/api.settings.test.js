@@ -43,7 +43,7 @@ test('POST /api/settings writes config.json, keeps other keys, and flags a resta
     const configPath = path.join(server.dir, 'config.json');
     const before = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
-    const res = await post(server, { values: { traitOddsSamples: '8000', pythonExecutable: 'py' } });
+    const res = await post(server, { values: { traitOddsSamples: '8000', pythonExecutable: 'py', comfyuiHost: 'comfyui.internal', comfyuiPort: '8000' } });
     assert.equal(res.status, 200);
     const view = await res.json();
     assert.equal(view.restartRequired, true);
@@ -51,6 +51,8 @@ test('POST /api/settings writes config.json, keeps other keys, and flags a resta
     const after = JSON.parse(fs.readFileSync(configPath, 'utf8'));
     assert.equal(after.traitOddsSamples, 8000);
     assert.equal(after.pythonExecutable, 'py');
+    assert.equal(after.comfyuiHost, 'comfyui.internal');
+    assert.equal(after.comfyuiPort, 8000);
     assert.equal(after.npcTablesPath, before.npcTablesPath, 'a key the form did not send was lost');
     assert.ok(fs.existsSync(`${configPath}.bak`));
 
@@ -58,6 +60,8 @@ test('POST /api/settings writes config.json, keeps other keys, and flags a resta
     const again = await (await fetch(`${server.baseUrl}/api/settings`)).json();
     assert.equal(again.restartRequired, true);
     assert.equal(again.values.traitOddsSamples, '8000');
+    assert.equal(again.values.comfyuiHost, 'comfyui.internal');
+    assert.equal(again.values.comfyuiPort, '8000');
 });
 
 test('POST /api/settings refuses invalid values and leaves the file alone', async (t) => {
@@ -66,10 +70,10 @@ test('POST /api/settings refuses invalid values and leaves the file alone', asyn
     const configPath = path.join(server.dir, 'config.json');
     const before = fs.readFileSync(configPath, 'utf8');
 
-    const res = await post(server, { values: { foundryDataRoot: '', port: 'abc' } });
+    const res = await post(server, { values: { foundryDataRoot: '', port: 'abc', comfyuiHost: 'host/path', comfyuiPort: '65536' } });
     assert.equal(res.status, 400);
     const { fieldErrors } = await res.json();
-    assert.deepEqual(Object.keys(fieldErrors).sort(), ['foundryDataRoot', 'port']);
+    assert.deepEqual(Object.keys(fieldErrors).sort(), ['comfyuiHost', 'comfyuiPort', 'foundryDataRoot', 'port']);
     assert.equal(fs.readFileSync(configPath, 'utf8'), before);
 });
 

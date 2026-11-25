@@ -15,3 +15,4 @@
 - [Mobile Layout Implementation Plan](2026-09-15-mobile-layout.md) - Implementation steps and constraints for Mobile Layout.
 - [Secret NPC Prompt Composer](2026-09-15-prompt-composer.md) - Implementation steps and constraints for Secret NPC Prompt Composer.
 - [Secret Art Styles Implementation Plan](2026-09-15-secret-art-styles.md) - Implementation steps and constraints for Secret Art Styles.
+- [ComfyUI settings implementation](2026-11-24-comfyui-settings.md) - Test, implement and deploy saved creation backend settings.

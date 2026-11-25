@@ -11,3 +11,4 @@
 - [Backgrounds tab in lancer-npc-import-gui — implementation design](2026-09-10-backgrounds-tab-design.md) - Design decisions and requirements for Backgrounds tab in lancer-npc-import-gui.
 - [Mobile Layout — Design](2026-09-15-mobile-layout-design.md) - Design decisions and requirements for Mobile Layout.
 - [Art styles and Secret mode](2026-09-15-secret-art-styles-design.md) - Design decisions and requirements for Art styles and Secret mode.
+- [Saved ComfyUI creation settings](2026-11-24-comfyui-settings-design.md) - Configure a persistent ComfyUI host and port independently of the GUI listener.

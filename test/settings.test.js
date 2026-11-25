@@ -16,6 +16,27 @@ test('every field key is unique', () => {
     assert.equal(new Set(keys).size, keys.length);
 });
 
+test('ComfyUI settings round-trip separately from the GUI listener', () => {
+    const fields = settings.SETTINGS_GROUPS.find(g => g.id === 'comfyui');
+    assert.ok(fields, 'a dedicated ComfyUI group is required');
+    assert.deepEqual(fields.fields.map(f => f.key), ['comfyuiHost', 'comfyuiPort']);
+    const { next, errors } = settings.applySettings({ host: '0.0.0.0', port: 5089 }, {
+        values: { comfyuiHost: ' comfyui.internal ', comfyuiPort: '8000' },
+    });
+    assert.equal(errors, undefined);
+    assert.deepEqual(next, { host: '0.0.0.0', port: 5089, comfyuiHost: 'comfyui.internal', comfyuiPort: 8000 });
+    const view = settings.settingsView(next, DEFAULTS, {});
+    assert.equal(view.values.comfyuiHost, 'comfyui.internal');
+    assert.equal(view.values.comfyuiPort, '8000');
+    assert.equal(settings.settingsView({}, DEFAULTS, {}).placeholders.comfyuiPort, '8000');
+    assert.equal(settings.applySettings(next, { values: { comfyuiHost: '' } }).next.comfyuiHost, undefined);
+});
+
+test('invalid ComfyUI fields cannot be saved', () => {
+    assert.equal(settings.applySettings({}, { values: { comfyuiHost: 'host/path' } }).next, undefined);
+    assert.equal(settings.applySettings({}, { values: { comfyuiPort: '65536' } }).next, undefined);
+});
+
 test('ordinary config keys are editable and server/private settings stay outside the public form', () => {
     const example = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config.example.json'), 'utf8'));
     const keys = new Set(settings.SETTINGS_FIELDS.map((f) => f.key));

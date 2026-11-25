@@ -76,6 +76,7 @@ const animate = require('./lib/animate');
 const backgrounds = require('./lib/backgrounds');
 const dynamicBackgrounds = require('./lib/dynamicBackgrounds');
 const settings = require('./lib/settings');
+const { configuredServer } = require('./lib/comfyui');
 const artStyles = require('./lib/artStyles');
 const colorGuidance = require('./lib/colorGuidance');
 const secretMode = require('./lib/secretMode');
@@ -87,6 +88,8 @@ const PLUGIN_ID = 'import-gui-server';
 const DEFAULT_CONFIG = {
     port: 5089,
     host: '127.0.0.1',
+    comfyuiHost: '',
+    comfyuiPort: 8000,
     secret: '',
     npcManifestPath: '',
     // Preferred alias for npcManifestPath - resolves as
@@ -2950,7 +2953,7 @@ function startCreateJob(kindEntry, opts) {
         return { ok: false, reason: `${path.basename(kindEntry.script)} not found at ${kindEntry.script}` };
     }
 
-    const args = kindEntry.createArgs(opts);
+    const args = kindEntry.createArgs({ ...opts, server: opts.server || configuredServer(config) });
     args.push(...publicStyleArgs(opts.artStyle));
     args.push(...workflowCatalog.args(opts.workflow));
     if (kindEntry.id === DEFAULT_KIND) args.push(...publicGuidanceArgs(opts.colorGuidance));

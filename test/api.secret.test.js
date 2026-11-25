@@ -20,7 +20,7 @@ test('Secret authentication protects catalog, files, jobs, and settings', async 
     ] }));
     const server = await startTestServer({ tablesText: '## Gear\n- a tool\n', port: 5291,
         generatorSource: '/*\nREROLLABLE_TRAITS = ("Gear",)\n*/\nconsole.log(process.argv.slice(2).join(" "));',
-        extraConfig: { artStylesPath: catalog, secretImagesDir: privateDir, sillyTavernBackgroundsDir: sharedBackgrounds, secretMode: { username: 'tester', passwordHash } } });
+        extraConfig: { comfyuiHost: 'private-comfy.internal', comfyuiPort: 8000, artStylesPath: catalog, secretImagesDir: privateDir, sillyTavernBackgroundsDir: sharedBackgrounds, secretMode: { username: 'tester', passwordHash } } });
     t.after(() => server.stop());
     let cookie = '';
     const call = (route, body, authenticated = false, extra = {}) => fetch(server.baseUrl + route, {
@@ -92,6 +92,8 @@ test('Secret authentication protects catalog, files, jobs, and settings', async 
     }
     assert.match(job.log, /--secret --secret-config/);
     assert.match(job.log, /--art-style hidden/);
+    assert.match(job.log, /--server http:\/\/private-comfy.internal:8000(?:\s|$)/);
+    assert.equal((await call('/api/secret/create', { server: 'override:8000', dryRun: true }, true)).status, 400);
     assert.match(job.log, /--width 1920 --height 1080/);
     assert.match(job.log, /--token-width 768 --token-height 1024/);
     assert.equal((await call('/api/secret/reroll-trait', { id: 'private-id', trait: 'Gear' })).status, 401);

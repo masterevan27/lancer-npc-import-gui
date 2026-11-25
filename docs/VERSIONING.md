@@ -15,16 +15,16 @@ sources:
     title: Displayed version test
 generated:
   by: codex/unrecorded
-  at: 2026-11-24T22:15:00Z
+  at: 2026-11-24T22:40:00Z
 stale_after: 2027-01-18T00:00:00Z
 ---
 # Versioning
 
 The GUI release version remains exported from `lib/version.js`.
 
-Version `1.3.6` documents the sfdockerhost1 ComfyUI connection repair and
-distinguishes the GUI listen address from the image-generation backend.
-The live configuration repair is separate from this local documentation release.
+Version `1.3.7` adds saved ComfyUI host and port defaults in Settings for
+NPC and spaceship creation, while preserving public per-run overrides and
+auto-detection when the configured host is blank.
 
 Every completed change should update the project version once, including changes made directly on the default branch. Use patch/subversion increases for ordinary changes, minor increases for larger compatible changes, and reserve major increases for intentional breaking or owner-approved releases. Use conventional unpadded numeric versions where the existing project format permits it.
 

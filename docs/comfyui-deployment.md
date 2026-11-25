@@ -6,14 +6,23 @@ status: stable
 tags: [testing]
 sources:
   - id: server
-    resource: https://github.com/masterevan27/lancer-npc-import-gui/blob/f1da98fa05fedc8629edb736d6ba660dc52db022/server.js
+    resource: ../server.js
     title: GUI configuration and generator process
   - id: kinds
     resource: https://github.com/masterevan27/lancer-npc-import-gui/blob/f1da98fa05fedc8629edb736d6ba660dc52db022/lib/kinds.js
     title: Generator server argument
+  - id: comfyui
+    resource: ../lib/comfyui.js
+    title: Saved endpoint validation and assembly
+  - id: settings
+    resource: ../lib/settings.js
+    title: Editable backend fields
+  - id: gallery
+    resource: ../lib/secretGallery.js
+    title: Configured private creation endpoint
 generated:
   by: codex/unrecorded
-  at: 2026-11-24T22:15:00Z
+  at: 2026-11-24T22:40:00Z
 stale_after: 2027-02-22T22:15:00Z
 ---
 # Docker and ComfyUI troubleshooting
@@ -24,9 +33,22 @@ container use `0.0.0.0`; the Docker network and reverse proxy control access.
 Putting a remote ComfyUI hostname here can crash the GUI with
 `listen EADDRNOTAVAIL`, before generation is attempted.
 
-The Create form's ComfyUI server value is passed to the generator as
-`--server`. If left blank, the installed generator probes localhost. A local
-relay can provide that endpoint while forwarding to a separate VM.
+Under **Settings → ComfyUI**, save **Host / FQDN** and **Port** separately.
+The host accepts a DNS name or IP, with an optional `http://` or `https://`
+prefix. Enter the port in its own field (1–65535, default 8000), with no
+credentials, path, query or fragment in the host. For the lab HTTPS proxy,
+use `https://comfyui.lab.spiralfrenzy.com` and port `443`; for the VM directly,
+use `10.8.30.23` and port `8000`. Restart the GUI after saving.
+
+The public Create form's ComfyUI server value overrides that saved default
+for a single run and is passed to the generator as `--server`. A blank form
+field uses the saved default; if the saved host is also blank, the generator
+probes localhost. A local relay can provide that endpoint while forwarding
+to a separate VM. Existing Create presets keep their combined server value.
+The defaults apply to Create NPC and Create Spaceship, including private
+creation; private requests still cannot override their backend. Regeneration,
+expressions, backgrounds, animation and 3D retain their previous endpoint
+selection. On sfdockerhost1 those operations can still use the local relay.
 
 ## sfdockerhost1 wiring
 

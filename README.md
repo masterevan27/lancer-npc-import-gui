@@ -62,8 +62,13 @@ when omitted:
 
 `host` is the address the **GUI listens on**, not the ComfyUI server address.
 Use `0.0.0.0` inside a Docker bridge container so its reverse proxy can reach
-it. Set the ComfyUI address in the Create form's server field, or configure
-the deployment's local relay. See [Docker and ComfyUI troubleshooting](docs/comfyui-deployment.md)
+it. Save the image backend under **Settings → ComfyUI → Host / FQDN and Port**.
+Use a hostname or IP and port `8000`, or an `https://` hostname and port `443`
+for an HTTPS reverse proxy. Restart after saving. A blank host keeps
+auto-detection or the local relay. These defaults apply to Create NPC and
+Create Spaceship, including Secret mode; other generation operations keep
+their existing backend selection. The public Create form's server field
+overrides the saved default for that run. See [Docker and ComfyUI troubleshooting](docs/comfyui-deployment.md)
 for the sfdockerhost1 setup and verification commands.
 
 Once the server is running, every key below can also be changed from

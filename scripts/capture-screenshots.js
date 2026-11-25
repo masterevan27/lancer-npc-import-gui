@@ -469,16 +469,14 @@ const SHOTS = [
     {
         name: '13-settings',
         title: 'Settings',
-        caption: 'Every config key, grouped by area, with each blank field\'s default or derived path in grey and a warning on any set path that does not exist.',
+        caption: 'GUI listener settings and a separate ComfyUI host/FQDN and port for creation defaults. Blank host keeps auto-detection; saving requires a server restart.',
+        height: 1280,
         // Cropped to the groups themselves. The dialog's header carries the
         // Secret-mode entry button and its lower groups carry the Secret table
         // and prompt paths; neither belongs in a published screenshot, and the
         // guard would abort the run rather than let them through.
         clip: '.settings-intro',
-        clipTo: '#settings-groups',
-        // Ends at the Server group's lower border rather than part-way down
-        // the Python field below it.
-        clipHeight: 566,
+        clipTo: '[data-settings-key="comfyuiPort"]',
         setup: `
       const open = await window.__cap.until(() => document.querySelector('#settings-open'),
         { label: 'settings button' });

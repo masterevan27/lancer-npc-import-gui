@@ -17,6 +17,14 @@ const TABLES_FIXTURE = [
 // running this test (startTestServer runs it via process.execPath).
 const STUB = 'console.log(process.argv.slice(2).join(" "));\n';
 
+test('creation uses saved ComfyUI defaults while an explicit run endpoint wins', async (t) => {
+    const server = await startTestServer({ tablesText: TABLES_FIXTURE, port: 5193, generatorSource: STUB,
+        extraConfig: { comfyuiHost: 'comfyui.internal', comfyuiPort: 8000 } });
+    t.after(() => server.stop());
+    assert.match(await runCreate(server, { dryRun: true }), /--server http:\/\/comfyui.internal:8000(?:\s|$)/);
+    assert.match(await runCreate(server, { dryRun: true, server: 'override:8001' }), /--server override:8001(?:\s|$)/);
+});
+
 test('creation carries the loaded preset name to the generator', async (t) => {
     const server = await startTestServer({ tablesText: TABLES_FIXTURE, port: 5193, generatorSource: STUB });
     t.after(() => server.stop());
