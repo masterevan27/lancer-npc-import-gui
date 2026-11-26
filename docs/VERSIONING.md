@@ -22,6 +22,13 @@ stale_after: 2027-01-18T00:00:00Z
 
 The GUI release version remains exported from `lib/version.js`.
 
+Version `1.3.8` records how the sfdockerhost1 deployment is actually wired —
+the Git checkouts beside the unversioned copies the containers run, the single
+`./projects` bind mount, the deployed virtualenv and configs a refresh must
+preserve, and how to give a deployed copy a recoverable revision — together
+with the 2026-11-26 finding that the expression LoRA was missing from VM103
+rather than misnamed. Documentation only; no GUI behaviour changed.
+
 Version `1.3.7` adds saved ComfyUI host and port defaults in Settings for
 NPC and spaceship creation, while preserving public per-run overrides and
 auto-detection when the configured host is blank.

@@ -20,9 +20,12 @@ sources:
   - id: gallery
     resource: ../lib/secretGallery.js
     title: Configured private creation endpoint
+  - id: compose
+    resource: https://github.com/masterevan27/homelab-infra/blob/main/docs/services.md
+    title: Lab site, container and deployment inventory
 generated:
-  by: codex/unrecorded
-  at: 2026-11-24T22:40:00Z
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T07:10:00-05:00
 stale_after: 2027-02-22T22:15:00Z
 ---
 # Docker and ComfyUI troubleshooting
@@ -62,6 +65,104 @@ and are separate from `~/GIT-REPOS/lancer-npc-import-gui`:
 | Relay listener | `comfy-relay.py`, started by `entrypoint.sh` | `127.0.0.1:8000` inside the container |
 | Browser entry | Caddy on `homelab-proxy` network | `https://npc-import.lab.spiralfrenzy.com` |
 
+### Where the deployed code comes from (observed 2026-11-26)
+
+sfdockerhost1 holds **two separate copies** of each project, and the running
+service uses the one that is not a repository:
+
+| Path | What it is |
+|---|---|
+| `~/GIT-REPOS/lancer-npc-import-gui` | A real Git checkout on `main`, clean, at `origin/main` `bd8171a` |
+| `~/GIT-REPOS/lancer-art-generator` | A real Git checkout on `main`, clean, at `origin/main` `86d1b39` |
+| `~/lancer-services/projects/lancer-npc-import-gui` | **What the container runs.** Not a repository: `git rev-parse` answers `fatal: not a git repository` |
+| `~/lancer-services/projects/lancer-art-generator` | **What the generator runs.** Also not a repository |
+
+Both checkouts use **SSH** remotes (`git@github.com:masterevan27/…`), so
+refreshing them needs the owner's key; copying from them to the deployment
+needs no network at all.
+
+`compose.yaml` bind-mounts the whole folder once, `./projects:/projects`, so
+every project under it appears in both containers. `import-gui` sets
+`working_dir: /projects/lancer-npc-import-gui`, runs `node server.js`, reads
+`IMPORT_GUI_CONFIG: /projects/lancer-npc-import-gui/config.json` and publishes
+`10.8.30.29:5089:5089`. The `art-generator` service is gated behind
+`profiles: ["tools"]`, so `docker compose up` does not start it, and it runs
+`/projects/lancer-art-generator/.venv/bin/python` — **a Linux virtualenv that
+lives inside the deployed copy**. That venv is the main reason the deployment
+cannot simply be swapped for a checkout.
+
+Files the deployment owns, which no checkout can supply and which any refresh
+must leave in place (all are gitignored in their repositories):
+
+- GUI: `config.json`, `config.json.bak`,
+  `config.json.pre-comfyui-fix-20261124`, `.imported.json`
+- Generator: `.venv/`, `art-styles.json`, `color-guidance.json`,
+  `.generated-npcs.json`, `.generated-manifest.json`, `.npc-seen.json`,
+  `output/`, `__pycache__/`
+
+### How the GUI is deployed, and what that leaves out
+
+The GUI has a real deployment procedure, and it is better than the layout
+suggests — but it is undocumented outside this section, it covers the GUI
+alone, and it copies only runtime files.
+
+The 1.3.7 deployment left its working directory at
+`~/npc-comfyui-settings-20261124/` on sfdockerhost1, holding
+`deployed-manifest.json`, `before.tar.gz`, `runtime.tar.gz` and `smoke.js`.
+The manifest records the source `revision` (`bd8171a…`), the `version`
+(`1.3.7`) and a SHA-256 for each of **46 files**: `server.js`, every
+`lib/*.js` and every `public/*`. Nothing else. No tests, no docs, no
+`AGENTS.md` — and **nothing for the generator at all**.
+
+That explains the drift pattern exactly, and it is not simple staleness:
+
+- **GUI runtime code is current and provable.** The deployed `lib/version.js`
+  reads `1.3.7`, matching `bd8171a`, and the manifest's hashes say what was
+  copied.
+- **Everything outside those 46 files was never copied**, so the deployed GUI
+  has no current docs and is missing several test files.
+- **The generator has no deployment procedure.** Its Python happens to be
+  byte-identical to `86d1b39` only because no Python changed since the copy;
+  every workflow JSON, plus `VERSION`, `AGENTS.md`, `README.md`,
+  `REMAINING-WORK.md`, two test files and `.okf/tools/`, differs from its
+  checkout.
+
+So what gets left behind is the data the code reads. On 2026-11-26 the deployed
+`workflows/api/Util_Expression_QwenEdit_RMBG_v1.json` still asked for
+`Qwen\\Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors`, the path
+superseded by lancer-art-generator `70baa35` on 2026-10-29, while current code
+sat beside it. The only symptom was 28 identical ComfyUI 400
+`value_not_in_list` rejections in the GUI, which read as a model-path problem
+rather than an uncopied file.
+
+Two gaps worth closing, in order: the manifest should sit **beside the
+deployment** rather than in a dated folder, so the running copy can be asked
+what revision it is; and the generator needs the same manifested treatment,
+covering `workflows/` as well as `*.py`. Until then, treat a deployed file
+edited by hand the same way — invisible to the repository, and lost at the next
+copy.
+
+To give the deployment a recoverable revision without touching a byte of the
+running tree, make each deployed copy a repository in place:
+
+```sh
+cd ~/lancer-services/projects/lancer-art-generator
+git init
+git remote add origin ~/GIT-REPOS/lancer-art-generator   # local; no key needed
+git fetch origin main
+git reset --mixed FETCH_HEAD        # sets HEAD and the index only
+git status                          # now reports the deployment's real drift
+```
+
+`git reset --mixed` writes no working-tree file, so the service keeps running
+and the local-only files above stay untracked. Afterwards `git status` is the
+drift report and `git log -1` names the revision. Undo it with `rm -rf .git`.
+Do not run `git checkout`, `git restore` or `git clean` there without reviewing
+that status first: the 2026-11-24 hand-patched workflows would be reverted, and
+`git clean` would delete the venv and the configs.
+
+### Reverse proxy and relay
+
 `comfyui.lab.spiralfrenzy.com` resolves to the reverse proxy on VM101;
 the relay connects directly to ComfyUI on VM103. Confirm the VM's current
 address in the homelab inventory before changing it. Recreate the GUI from
@@ -95,6 +196,30 @@ under `~/lancer-services/projects/lancer-art-generator/workflows/api/`.
 The original config, Compose file and two workflows retain adjacent
 `.pre-comfyui-fix-20261124` backups. The generator's tracked Windows workflows
 were not changed. A fresh deployment must recheck its model catalog.
+
+Only those two workflows were repaired, so the expression and back-view graphs
+still carried unresolvable names. Expression generation on the site failed on
+2026-11-26 for a different reason as well: the Qwen Image Edit Lightning
+4-step LoRA was **not installed on VM103 at all**. Its lora catalog held 234
+entries and no Qwen LoRA of any name, which matches the rejection's own
+`list of length 234`. The file existed only on the owner PC, at
+`G:\Documents\ComfyUI\models\loras\Qwen\Utility\`. It was copied to
+`/opt/comfyui/models/loras/Qwen/Utility/` on VM103 (810 MiB, SHA-256 verified
+identical, owned `comfyui:comfyui`), after which the catalog reported 235
+entries and listed it as
+`Qwen/Utility/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors`.
+ComfyUI picked it up without a restart. VM103 then had 58 GB free (93% used).
+
+Checking a graph against the live catalog separates the two causes, and the
+distinction matters because only one of them is a renaming problem:
+
+```powershell
+curl.exe -s http://10.8.30.23:8000/object_info/LoraLoaderModelOnly
+```
+
+Compare each complete name against that list. A file that appears under a
+different folder or separator needs a rename; a basename that appears nowhere
+needs the model installed.
 
 ## Verification record
 
