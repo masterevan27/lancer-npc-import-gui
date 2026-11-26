@@ -25,7 +25,7 @@ sources:
     title: Lab site, container and deployment inventory
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-26T07:10:00-05:00
+  at: 2026-11-26T08:40:00-05:00
 stale_after: 2027-02-22T22:15:00Z
 ---
 # Docker and ComfyUI troubleshooting
@@ -160,6 +160,49 @@ drift report and `git log -1` names the revision. Undo it with `rm -rf .git`.
 Do not run `git checkout`, `git restore` or `git clean` there without reviewing
 that status first: the 2026-11-24 hand-patched workflows would be reverted, and
 `git clean` would delete the venv and the configs.
+
+### Keeping the two projects in sync
+
+Now that both deployed copies are repositories, a refresh is three commands per
+project, and the middle one is the gate:
+
+```sh
+cd ~/lancer-services/projects/lancer-art-generator
+git fetch origin main
+git status --porcelain -uno      # every hand-patch, before you overwrite it
+git reset --hard FETCH_HEAD
+```
+
+`reset --hard` only touches tracked files, so the virtualenv, `config.json`,
+the manifests and `output/` survive. Afterwards `git log -1` names what is
+running.
+
+The chain that has to stay unbroken is
+`your PC main` → *push* → GitHub → *pull* → `~/GIT-REPOS` → *fetch* →
+deployment. Only the first hop needs a key: each deployment's `origin` points
+at the host's own checkout, so everything after GitHub is local. As of
+2026-11-26 both repositories' `main` were ahead of GitHub (the generator by
+one commit, the GUI by two), which is why the deployment had to be fed by hand.
+
+Three things to keep in mind:
+
+1. **The GUI needs a container restart; the generator does not.** `import-gui`
+   is a long-lived `node server.js`, so changed `lib/` or `server.js` needs
+   `docker compose up -d --no-deps import-gui`. The generator is spawned fresh
+   per job, so its files take effect immediately.
+2. **Refresh them together.** The GUI invokes the generator's scripts by path
+   and depends on its workflow JSONs, so a GUI-only refresh can pair new code
+   with old data — which is exactly how the 2026-11-26 expression failure
+   happened.
+3. **Keep `smoke.js`.** It is the acceptance check from the 1.3.7 deployment and
+   belongs beside the refresh, not in a dated folder.
+
+> [!warning]
+> `generate-3d.py` cannot run against this VM today. Its workflow needs
+> `hunyuan3d-dit-v2-mv_fp16.safetensors`, and VM103's checkpoint catalogue has
+> no file of that name (checked 2026-11-26). That is a missing model, not a
+> path problem, so the generator's name resolution cannot repair it; the model
+> has to be installed there before the 3D panel will work on the site.
 
 ### Reverse proxy and relay
 

@@ -15,7 +15,7 @@ sources:
     title: Expression sprite handling
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-26T08:10:00-05:00
+  at: 2026-11-26T08:40:00-05:00
 stale_after: 2027-02-26T00:00:00Z
 ---
 # Import Generated Art
@@ -125,6 +125,14 @@ and punctuation/whitespace becomes underscores, and an empty custom prompt
 is valid when the selected expression table provides it. Register each such
 custom label in SillyTavern's Character Expressions custom-expression list
 before expecting SillyTavern to use the sprite.
+
+The panel's two sources are the NPC's own token and portrait; there is no way
+to upload an arbitrary image here, because the route always identifies the
+subject by its manifest id. To make sprites from any image on disk, run the
+generator directly — `generate-expressions.py --image hero.png --out
+hero-expressions -e joy,anger` — which is documented in the generator repo's
+`docs/generate-expressions.md`. An arbitrary image is used exactly as supplied,
+with no trait anchoring, since there are no recorded traits for it.
 
 Choose the **Full-body token** or **Portrait** source image, one to eight
 variants, **Add** or **Replace**, and whether to **Keep background**. The
