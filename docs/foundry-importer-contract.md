@@ -17,7 +17,7 @@ sources:
     title: Example configuration including secret
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-09-07T05:33:14-04:00
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2026-12-06T00:00:00Z
 ---
 # The Foundry importer contract
@@ -171,3 +171,9 @@ Returns `200 {"ok": true, "tracked": <index size>}`.
 
 Land the server change and the module change together, and bump the module. If
 the module cannot be updated in step, add a route rather than altering one.
+
+## Related
+
+- [Import Generated Art](tabs/import-generated-art.md) - the tab that sends these requests.
+- [Known Issues](known-issues.md) - recorded limitations, including import edge cases.
+- [Documentation index](index.md) - every maintained page for this project.

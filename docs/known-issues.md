@@ -24,7 +24,7 @@ sources:
     title: Preset API tests
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-09-12T20:58:53-04:00
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2026-12-11T00:00:00Z
 ---
 # Known Issues
@@ -175,3 +175,9 @@ added, which is the only reason they are written down.
 - ~~The design spec documented the superseded `disabled`-only preset format with
   nothing marking it superseded.~~ Fixed: the spec now carries a "Superseded in
   part" banner describing the full selected-set format that replaced it.
+
+## Related
+
+- [Tables](tabs/tables.md) - the editor most of these limitations concern.
+- [NPC Tables Editor & Trait Import Presets — Design](tables-editor-and-presets-design.md) - why the table editor works the way it does.
+- [Documentation index](index.md) - every maintained page for this project.

@@ -22,8 +22,8 @@ sources:
     resource: https://github.com/masterevan27/lancer-npc-import-gui/blob/1b8fa8eaa838a604dba3e755644fe14d09f9f145/server.js
     title: Background and battlemap routes
 generated:
-  by: claude-code/claude-fable-5-1
-  at: 2026-09-14T22:23:47-04:00
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2026-12-13T00:00:00Z
 ---
 # Dynamic backgrounds and battlemaps
@@ -34,7 +34,7 @@ picker, a lock and a reroll button. **Update preview** uses the displayed seed;
 **Randomize unlocked** and individual rerolls choose a fresh seed. Layout notes
 add your own requirements to the scene.
 
-### Scene life
+## Scene life
 
 **Populate with people** starts enabled. Choose **Sparse**, **Natural** (default)
 or **Lively** population density. Expand **People traits** to customize:
@@ -125,3 +125,9 @@ The GUI derives these optional config values automatically:
 
 The existing `backgroundTablesPath` still controls the bespoke animation pool.
 `backgroundsDir` remains the shared image output/gallery directory.
+
+## Related
+
+- [Create Background](tabs/create-background.md) - the tab these scenes and battlemaps are built from.
+- [Install and configuration](install.md) - the background folders and generator script this reads.
+- [Documentation index](index.md) - every maintained page for this project.

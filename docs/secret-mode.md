@@ -29,8 +29,8 @@ sources:
     resource: https://github.com/masterevan27/lancer-npc-import-gui/blob/36422799eb1378d46c4ea691dd1db319dbe543a0/server.js
     title: Secret routes and private storage
 generated:
-  by: claude-code/claude-fable-5-1
-  at: 2026-09-17T09:51:42-04:00
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2026-12-16T00:00:00Z
 ---
 # Art styles and Secret mode
@@ -242,7 +242,7 @@ The **Portrait** and **Token** checkboxes beside each table choose which image p
 Secret presets live in `presetsDir/secret-presets/`, normally `G:\GIT-REPOS\lancer-art-generator\prompts\presets\secret-presets`. The folder is created on the first save. They have a separate `secret-create-form` format and authenticated routes; normal preset lists and imports do not offer them.
 
 These controls are Secret-mode only. The server refuses table selections on the public create path and resolves file names against its own folder listing. It passes the generator `--extra-tables`, `--extra-table`, `--extra-value TABLE=VALUE` and `--disable-table`; update the generator alongside the GUI. Normal Create presets do not store secret table selections.
-# Workflow selection and private image editing
+## Workflow selection and private image editing
 
 Creation and regeneration forms offer a Workflow selector alongside Art style.
 The list comes from `workflows/api/` beside the configured NPC generator.
@@ -262,3 +262,9 @@ authenticated private routes and the private manifest.
 
 To regenerate a saved dynamic background, open it on Create Background,
 choose Load scene, select a workflow, and render the loaded scene again.
+
+## Related
+
+- [Secret mode validation](secret-mode-validation.md) - which of this is checked, and what remains manual.
+- [Create NPC](tabs/create-npc.md) - the form these styles and prompts extend.
+- [Documentation index](index.md) - every maintained page for this project.

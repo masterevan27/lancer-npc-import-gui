@@ -28,8 +28,8 @@ sources:
     resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/0b87c52c6ef999286c745e19998fdfcd03d5dbee/SPEC.md
     title: Open Knowledge Format v0.2 specification
 generated:
-  by: claude-code/claude-opus-5-5
-  at: 2026-10-20T05:03:51Z
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2027-01-18T00:00:00Z
 ---
 # Maintain the documentation bundle
@@ -112,3 +112,9 @@ required keys. Only record what evidence supports.
 ## Preserved input and instruction formats
 
 - [AGENTS.md](../AGENTS.md) — Agent or skill instructions retain their own format.
+
+## Related
+
+- [Documentation index](index.md) - every maintained page for this project.
+- [Versioning](VERSIONING.md) - the release version source these checks run alongside.
+- [Development](development.md) - the other checks to run after a change.

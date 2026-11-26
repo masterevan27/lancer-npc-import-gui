@@ -35,8 +35,8 @@ sources:
     resource: https://github.com/masterevan27/lancer-npc-import-gui/blob/5a0cc3dd3ac83a935d6c727cbc4ccc9c9f22d9ac/test/ui.backgrounds.test.js
     title: Backgrounds UI tests
 generated:
-  by: codex/unrecorded
-  at: 2026-09-14T22:40:49-04:00
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2026-12-13T00:00:00Z
 ---
 # Secret mode validation
@@ -88,3 +88,9 @@ remain unverified.
 
 ComfyUI and filesystem access are outside the GUI authentication boundary. Keep
 those backend surfaces private; see [setup and deployment](secret-mode.md).
+
+## Related
+
+- [Art styles and Secret mode](secret-mode.md) - the feature these checks cover.
+- [Development](development.md) - how to run the suites named here.
+- [Documentation index](index.md) - every maintained page for this project.

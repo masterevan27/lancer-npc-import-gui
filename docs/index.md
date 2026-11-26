@@ -8,10 +8,14 @@ okf_version: "0.2"
 - [Maintain the documentation bundle](OKF.md) - Install the pinned OKF tools, validate the bundle and understand documentation coverage.
 - [Versioning](VERSIONING.md) - Release version source, increment rules and automation for this repository.
 - [Docker and ComfyUI troubleshooting](comfyui-deployment.md) - Distinguish the GUI bind address from its ComfyUI backend and verify the sfdockerhost1 deployment.
+- [Development](development.md) - Run the tests, recapture the screenshots and apply the release versioning rules.
 - [Dynamic backgrounds and battlemaps](dynamic-backgrounds.md) - Preview, edit and render dynamic scenes and reference-based battlemaps.
 - [The Foundry importer contract](foundry-importer-contract.md) - Request, asset and actor contracts shared by the GUI and Foundry importer.
+- [Install and configuration](install.md) - Clone, configure and run the Import GUI, and what each config key does.
 - [Known Issues](known-issues.md) - Recorded limitations and unresolved behavior in the Import GUI.
 - [Secret mode validation](secret-mode-validation.md) - Recorded checks and remaining manual validation for Secret mode.
 - [Art styles and Secret mode](secret-mode.md) - Configure authenticated private artwork browsing and generation.
 - [NPC Tables Editor & Trait Import Presets — Design](tables-editor-and-presets-design.md) - Design decisions and requirements for NPC Tables Editor & Trait Import Presets.
 - [superpowers](superpowers/index.md) - superpowers documentation.
+- [tables-editor-and-presets-design](tables-editor-and-presets-design/index.md) - tables-editor-and-presets-design documentation.
+- [tabs](tabs/index.md) - tabs documentation.

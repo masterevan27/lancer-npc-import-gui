@@ -14,13 +14,20 @@ sources:
     resource: ../test/version.test.js
     title: Displayed version test
 generated:
-  by: codex/unrecorded
-  at: 2026-11-24T22:40:00Z
+  by: claude-code/claude-opus-5
+  at: 2026-11-26T08:20:00-05:00
 stale_after: 2027-01-18T00:00:00Z
 ---
 # Versioning
 
 The GUI release version remains exported from `lib/version.js`.
+
+Version `1.3.9` splits the documentation into one-topic pages: the README's
+six-tab walkthrough, install and development sections move into `docs/tabs/`,
+`docs/install.md` and `docs/development.md`, and the tables editor design's
+server and client halves into their own subpages. Every original heading stays
+in its hub with a summary and a link, so existing anchors still resolve. Each
+page gained a `## Related` section. Text was moved, not re-verified.
 
 Version `1.3.8` records how the sfdockerhost1 deployment is actually wired —
 the Git checkouts beside the unversioned copies the containers run, the single
@@ -39,3 +46,8 @@ Canonical version source: [`lib/version.js`](../lib/version.js). Keep this file 
 
 The existing source is authoritative for this project. Update it according to the project workflow before reporting a completed change.
 
+## Related
+
+- [Development](development.md) - the full release-versioning rules and the checks to run first.
+- [Maintain the documentation bundle](OKF.md) - validating the docs that accompany a release.
+- [Documentation index](index.md) - every maintained page for this project.
