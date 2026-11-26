@@ -25,7 +25,7 @@ sources:
     title: Lab site, container and deployment inventory
 generated:
   by: claude-code/claude-opus-5
-  at: 2026-11-26T08:40:00-05:00
+  at: 2026-11-26T09:10:00-05:00
 stale_after: 2027-02-22T22:15:00Z
 ---
 # Docker and ComfyUI troubleshooting
@@ -94,8 +94,7 @@ cannot simply be swapped for a checkout.
 Files the deployment owns, which no checkout can supply and which any refresh
 must leave in place (all are gitignored in their repositories):
 
-- GUI: `config.json`, `config.json.bak`,
-  `config.json.pre-comfyui-fix-20261124`, `.imported.json`
+- GUI: `config.json`, `config.json.bak`, `.imported.json`
 - Generator: `.venv/`, `art-styles.json`, `color-guidance.json`,
   `.generated-npcs.json`, `.generated-manifest.json`, `.npc-seen.json`,
   `output/`, `__pycache__/`
@@ -236,8 +235,13 @@ supply a missing model.
 The repair corrected four catalog-confirmed LoRA inputs in deployed
 `Lancer_Scene_Workflow_v1.json` and `Lancer_Scene_Workflow_for_girls_v1.json`
 under `~/lancer-services/projects/lancer-art-generator/workflows/api/`.
-The original config, Compose file and two workflows retain adjacent
-`.pre-comfyui-fix-20261124` backups. The generator's tracked Windows workflows
+The repair left adjacent `.pre-comfyui-fix-20261124` copies of the original
+config, Compose file and two workflows. Those were **deleted on 2026-11-26**,
+once the deployment became a real checkout and the hand-patched workflows had
+been superseded: the two workflow originals are recoverable from Git history,
+and what the config and Compose originals contained — the mistaken listener
+hostname and the obsolete `10.8.30.50` relay backend — is recorded above
+rather than only in those files. The generator's tracked Windows workflows
 were not changed. A fresh deployment must recheck its model catalog.
 
 Only those two workflows were repaired, so the expression and back-view graphs

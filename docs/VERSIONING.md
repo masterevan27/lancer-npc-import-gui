@@ -22,6 +22,11 @@ stale_after: 2027-01-18T00:00:00Z
 
 The GUI release version remains exported from `lib/version.js`.
 
+Version `1.3.11` records that the `.pre-comfyui-fix-20261124` backups were
+deleted on 2026-11-26, once the deployment became a real checkout: the two
+workflow originals are recoverable from Git history, and what the config and
+Compose originals held is already written into the runbook. Documentation only.
+
 Version `1.3.10` records that the Expressions panel is NPC-only and names the
 generator command that makes sprites from any image on disk, adds the refresh
 procedure that keeps the deployed copies in step with their checkouts, and
